@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>장소 추천 - 소풍 가요!</title>
+<meta name="description" content="장소·시간·놀이를 고르면 같은 마음의 사람들이 한 팀이 돼요.">
+<meta property="og:site_name" content="소풍 가요!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://내-사이트-주소/recommend.html">
+<meta property="og:title" content="장소 추천 - 소풍 가요!">
+<meta property="og:description" content="장소·시간·놀이를 고르면 같은 마음의 사람들이 한 팀이 돼요.">
+<meta property="og:image" content="https://내-사이트-주소/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+</head>
+<body>
+<header id="siteHeader"></header>
+<main class="wrap">
+  <section aria-labelledby="h-new">
+    <h2 id="h-new">장소 추천하기</h2>
+    <div class="panel">
+      <label>장소 이름<input id="pName" maxlength="20" placeholder="예: 서울숲 은행나무길"></label>
+      <label>지역<input id="pReg" maxlength="20" placeholder="예: 서울 성동구"></label>
+      <label>소개<textarea id="pDesc" rows="3" maxlength="100" placeholder="어떤 점이 좋은 곳인가요?"></textarea></label>
+      <label>대표 이모지
+        <select id="pEmo"><option>🌳</option><option>🌸</option><option>🏞️</option><option>🏖️</option><option>⛰️</option><option>🌅</option></select>
+      </label>
+      <div>이곳에서 할 수 있는 놀이 (선택)
+        <div class="chk" id="pPlays"></div>
+      </div>
+      <div>소풍 시간대 (선택 · 고르면 '소풍'에서 바로 신청을 받아요)
+        <div class="chk" id="pSlots"></div>
+      </div>
+      <button id="pBtn">장소 올리기</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-feed">
+    <h2 id="h-feed">추천받은 장소</h2>
+    <label>정렬
+      <select id="sort"><option value="new">최신순</option><option value="wish">위시리스트 많은 순</option></select>
+    </label>
+    <div id="feed" class="grid"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="recommend.js"></script>
+</body>
+</html>

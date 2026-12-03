@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소풍 - 소풍 가요!</title>
+<meta name="description" content="장소·시간·놀이를 고르면 같은 마음의 사람들이 한 팀이 돼요.">
+<meta property="og:site_name" content="소풍 가요!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://내-사이트-주소/index.html">
+<meta property="og:title" content="소풍 - 소풍 가요!">
+<meta property="og:description" content="장소·시간·놀이를 고르면 같은 마음의 사람들이 한 팀이 돼요.">
+<meta property="og:image" content="https://내-사이트-주소/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+</head>
+<body>
+<header id="siteHeader"></header>
+<main class="wrap">
+  <section class="hero"><h1>이번 주말, 같이 소풍 갈래요?</h1><p>장소와 시간, 놀이를 고르면 같은 마음의 사람들이 한 팀이 돼요.</p></section>
+  <section aria-labelledby="h-mine">
+    <h2 id="h-mine">신청한 소풍 <span id="cnt"></span></h2>
+    <div id="mine"></div>
+  </section>
+
+  <section aria-labelledby="h-find">
+    <h2 id="h-find">소풍 찾기</h2>
+    <div class="filter">
+      <label>함께 갈 총 인원
+        <select id="cap"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+      </label>
+      <label>함께 할 놀이
+        <select id="play"></select>
+      </label>
+      <label>내 일행 (나 제외)
+        <input id="party" type="number" min="0" max="5" value="0">
+      </label>
+      <span>조건에 맞는 자리가 시간 버튼에 표시돼요.</span>
+    </div>
+    <div id="spots" class="grid"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

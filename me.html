@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 정보 - 소풍 가요!</title>
+<meta name="description" content="장소·시간·놀이를 고르면 같은 마음의 사람들이 한 팀이 돼요.">
+<meta property="og:site_name" content="소풍 가요!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://내-사이트-주소/me.html">
+<meta property="og:title" content="내 정보 - 소풍 가요!">
+<meta property="og:description" content="장소·시간·놀이를 고르면 같은 마음의 사람들이 한 팀이 돼요.">
+<meta property="og:image" content="https://내-사이트-주소/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+</head>
+<body>
+<header id="siteHeader"></header>
+<main class="wrap">
+  <nav class="subnav" aria-label="설정 메뉴">
+    <a href="#sec-account" data-i18n>계정 및 프로필</a>
+    <a href="#sec-alert" data-i18n>알림 설정</a>
+    <a href="#sec-env" data-i18n>이용 환경</a>
+    <a href="#sec-privacy" data-i18n>개인정보 및 보안</a>
+  </nav>
+
+  <!-- ===== 계정 및 프로필 ===== -->
+  <section id="sec-account" aria-labelledby="h-account">
+    <h2 id="h-account" data-i18n>계정 및 프로필</h2>
+
+    <div id="profileBox" class="profile">
+      <h3 data-i18n>프로필 수정</h3>
+      <div id="avatar" class="avatar" aria-hidden="true">🙂</div>
+      <label><span data-i18n>프로필 사진</span> <input id="photo" type="file" accept="image/*"></label>
+      <label><span data-i18n>닉네임</span> <input id="nick" maxlength="10" placeholder="예: 도토리"></label>
+      <label><span data-i18n>나이</span> <input id="age" type="number" min="1" max="99" placeholder="예: 24"></label>
+      <button id="saveProfile" type="button" data-i18n>프로필 저장</button>
+    </div>
+
+    <!-- 임시(익명) 계정일 때 -->
+    <div id="accAnon" class="panel" hidden>
+      <p data-i18n>임시 계정으로 이용 중이에요. 이메일을 연결하면 다른 기기에서도 로그인할 수 있어요.</p>
+      <label><span data-i18n>이메일</span> <input id="linkEmail" type="email" autocomplete="email"></label>
+      <button id="linkBtn" type="button" data-i18n>이메일 연결하기</button>
+      <p id="pendingEmail" class="note"></p>
+      <h3 data-i18n>다른 기기에서 쓰던 계정으로 로그인</h3>
+      <label><span data-i18n>이메일</span> <input id="loginEmail" type="email" autocomplete="email"></label>
+      <label><span data-i18n>비밀번호</span> <input id="loginPw" type="password" autocomplete="current-password"></label>
+      <div class="actions">
+        <button id="loginBtn" type="button" data-i18n>로그인</button>
+        <button id="forgotBtn" type="button" class="ghost" data-i18n>비밀번호를 잊었어요</button>
+      </div>
+    </div>
+
+    <!-- 이메일로 가입된 계정일 때 -->
+    <div id="accMember" class="panel" hidden>
+      <p><span data-i18n>이메일</span>: <strong id="curEmail"></strong></p>
+      <h3 data-i18n>이메일 변경</h3>
+      <label><span data-i18n>새 이메일</span> <input id="newEmail" type="email" autocomplete="email"></label>
+      <button id="emailBtn" type="button" data-i18n>이메일 변경</button>
+      <p id="pendingEmail2" class="note"></p>
+      <h3 data-i18n>비밀번호 변경</h3>
+      <label><span data-i18n>새 비밀번호 (8자 이상)</span> <input id="newPw" type="password" autocomplete="new-password"></label>
+      <label><span data-i18n>새 비밀번호 확인</span> <input id="newPw2" type="password" autocomplete="new-password"></label>
+      <button id="pwBtn" type="button" data-i18n>비밀번호 변경</button>
+      <button id="logoutBtn" type="button" class="ghost" data-i18n>로그아웃</button>
+    </div>
+
+    <div id="danger" class="panel">
+      <h3 data-i18n>회원 탈퇴</h3>
+      <p data-i18n>탈퇴하면 프로필, 신청한 소풍, 위시리스트, 채팅 기록이 모두 지워지고 되돌릴 수 없어요.</p>
+      <label><span data-i18n>확인을 위해 '탈퇴'라고 입력하세요</span> <input id="delConfirm" autocomplete="off"></label>
+      <button id="delBtn" type="button" class="danger" data-i18n>탈퇴하기</button>
+    </div>
+  </section>
+
+  <!-- ===== 알림 설정 ===== -->
+  <section id="sec-alert" aria-labelledby="h-alert">
+    <h2 id="h-alert" data-i18n>알림 설정</h2>
+    <div id="alertBox" class="panel">
+      <label><input type="checkbox" id="nMatch"> <span data-i18n>소풍 신청 결과 알림</span></label>
+      <label><input type="checkbox" id="nMember"> <span data-i18n>새로운 참가자 알림</span></label>
+      <label><input type="checkbox" id="nChat"> <span data-i18n>채팅 메시지 알림</span></label>
+      <label><input type="checkbox" id="nNews"> <span data-i18n>추천 장소 및 공지 알림</span></label>
+      <label><input type="checkbox" id="nWish"> <span data-i18n>위시리스트 장소에 새 팀이 생기면 알림</span></label>
+      <label><input type="checkbox" id="nPush"> <span data-i18n>다른 탭을 보고 있을 때 브라우저 알림창으로도 받기</span></label>
+      <p class="note" data-i18n>알림은 소풍 가요! 사이트가 열려 있는 동안 받을 수 있어요. 사이트를 닫아 두었다면 다음에 들어올 때 매칭 완료 알림을 확인해 드려요.</p>
+    </div>
+  </section>
+
+  <!-- ===== 이용 환경 ===== -->
+  <section id="sec-env" aria-labelledby="h-env">
+    <h2 id="h-env" data-i18n>이용 환경</h2>
+    <div class="panel">
+      <label><span data-i18n>화면 모드</span>
+        <select id="prefTheme">
+          <option value="auto" data-i18n>자동 (기기 설정)</option>
+          <option value="light" data-i18n>라이트</option>
+          <option value="dark" data-i18n>다크</option>
+        </select></label>
+      <label><span data-i18n>글자 크기</span>
+        <select id="prefFont">
+          <option value="small" data-i18n>작게</option>
+          <option value="medium" data-i18n>보통</option>
+          <option value="large" data-i18n>크게</option>
+        </select></label>
+      <label><span data-i18n>언어</span>
+        <select id="prefLang"><option value="ko">한국어</option><option value="en">English</option></select></label>
+      <p class="note" data-i18n>이 설정은 지금 쓰는 기기에만 저장돼요.</p>
+    </div>
+  </section>
+
+  <!-- ===== 개인정보 및 보안 ===== -->
+  <section id="sec-privacy" aria-labelledby="h-privacy">
+    <h2 id="h-privacy" data-i18n>개인정보 및 보안</h2>
+    <div class="panel">
+      <label><span data-i18n>프로필 공개 범위</span>
+        <select id="visibility">
+          <option value="public" data-i18n>전체 공개</option>
+          <option value="team" data-i18n>같은 팀원에게만</option>
+          <option value="private" data-i18n>비공개</option>
+        </select></label>
+      <h3 data-i18n>차단한 사용자</h3>
+      <ul id="blocked" class="list"></ul>
+      <p><a href="privacy.html" data-i18n>개인정보 처리방침</a></p>
+    </div>
+  </section>
+
+  <section id="sec-notice" aria-labelledby="h-notice">
+    <h2 id="h-notice" data-i18n>공지사항</h2>
+    <ul id="notices" class="list"></ul>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="me.js"></script>
+</body>
+</html>
